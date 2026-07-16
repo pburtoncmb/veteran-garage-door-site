@@ -3,40 +3,7 @@
 import { useState } from 'react';
 import { SITE_CONFIG } from '@/lib/config';
 
-const SERVICE_TIERS = [
-  {
-    id: 'service-call',
-    name: 'Service Call',
-    price: '$99',
-    description: 'Diagnostic visit. Tech comes out, identifies the issue, provides a full repair quote. Waived if you book the repair with us.',
-    features: ['25-point inspection', 'Written diagnosis report', 'Repair quote provided', 'Applied to repair cost'],
-    popular: false,
-  },
-  {
-    id: 'spring-repair',
-    name: 'Spring Repair',
-    price: 'From $249',
-    description: 'Spring replacement service including parts, labor, balance test, and follow-up safety check.',
-    features: ['Torsion or extension springs', 'Cable inspection included', 'Balance test', '1-year parts & labor warranty'],
-    popular: true,
-  },
-  {
-    id: 'opener-install',
-    name: 'Opener Install',
-    price: 'From $399',
-    description: 'New garage door opener installation. Includes haul-away of old unit and full programming.',
-    features: ['Belt or chain drive', 'Full programming', 'Safety sensor setup', '1-year labor warranty'],
-    popular: false,
-  },
-  {
-    id: 'full-service',
-    name: 'Full Service Package',
-    price: '$299',
-    description: 'Our complete annual maintenance + any needed adjustments. Best value for keeping your door in peak condition year-round.',
-    features: ['25-point inspection', 'Full lubrication service', 'Minor adjustments included', 'Priority scheduling for 1 year'],
-    popular: false,
-  },
-];
+const SERVICE_TIERS = SITE_CONFIG.serviceTiers;
 
 export default function CheckoutPage() {
   const [selectedTier, setSelectedTier] = useState<string>('');
@@ -122,7 +89,10 @@ export default function CheckoutPage() {
                         <span className="bg-accent text-white text-xs px-2 py-0.5 rounded-full font-semibold">Most Popular</span>
                       )}
                     </div>
-                    <p className="text-accent font-bold text-lg">{tier.price}</p>
+                    <div className="flex items-baseline gap-2">
+                      <p className="text-accent font-bold text-lg">{tier.price}</p>
+                      <span className="text-xs text-steel-400">{tier.frequency}</span>
+                    </div>
                   </div>
                   <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 mt-1 ${
                     selectedTier === tier.id ? 'border-accent bg-accent' : 'border-steel-300'

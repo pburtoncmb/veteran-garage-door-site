@@ -33,18 +33,28 @@ Then fill in your values:
 - `NEXT_PUBLIC_BASE_URL` — your production domain (e.g. `https://yourdomain.com`)
 - `BUSINESS_NOTIFICATION_EMAIL` — your email for payment notifications
 
-## 3. Set Up Flowglad Products
+## 3. Configure Your Services & Pricing
 
-In your Flowglad dashboard, create these products/prices with matching slugs:
+Open `lib/config.ts` and find the `serviceTiers` array. For each service you offer, set:
 
-| Slug | Name | Price | Type |
-|------|------|-------|------|
+- **`name`** — short service name shown on the booking card
+- **`description`** — one sentence of what's included
+- **`price`** — what to charge (e.g. `"$99"` or `"From $249"`)
+- **`frequency`** — how often customers need it (e.g. `"One-time"`, `"Annual"`)
+- **`flowgladPriceSlug`** — must match the price slug you create in Flowglad (see below)
+
+You can add, remove, or reorder tiers — the booking page updates automatically.
+
+**Then, in your Flowglad dashboard**, create a product/price for each tier with a matching slug:
+
+| `flowgladPriceSlug` in config | Name | Price | Type |
+|-------------------------------|------|-------|------|
 | `service-call-standard` | Service Call | $99 | one-time |
 | `spring-repair-standard` | Spring Repair | $249 | one-time |
 | `opener-install-standard` | Opener Installation | $399 | one-time |
 | `full-service-standard` | Full Service Package | $299 | one-time |
 
-Update `lib/config.ts` → `flowglad.catalog` if you want different slugs or prices.
+If you change a slug in `lib/config.ts`, update it in your Flowglad dashboard to match.
 
 ## 4. Run Locally
 
