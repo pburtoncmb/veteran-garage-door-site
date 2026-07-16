@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
- * generate-site-images.mjs — DALL-E 3 batch image generator for local service sites.
+ * generate-site-images.mjs — gpt-image-1 batch image generator for local service sites.
  *
  * Standing default for every local-service white-label site: generated-to-spec
  * images, not Unsplash stock. Stock photos cause semantic mismatches (chemistry lab
- * for a spring repair page, gaming photo for a garage door team). DALL-E gives us
- * images we own outright and that match the copy exactly.
+ * for a spring repair page, gaming photo for a garage door team). Generated images
+ * are owned outright and match the copy exactly.
  *
  * Usage:
  *   OPENAI_API_KEY=sk-... node scripts/generate-site-images.mjs
  *   OPENAI_API_KEY=sk-... node scripts/generate-site-images.mjs --dry-run
  *
  * Slots: 8 service heroes + 9 gallery + 2 homepage + 4 about = 23 total
- * Rate: DALL-E 3 paces at ~5 images/min; expect ~45 min for a full run.
+ * Rate: gpt-image-1 paces at ~5 images/min; expect ~45 min for a full run.
  * Skip logic: existing files >10KB are skipped (allows safe re-run after failure).
  *
  * FMEA mitigations (AP=MEDIUM):
@@ -41,14 +41,14 @@ const DRY_RUN = process.argv.includes('--dry-run');
 const SERVICE_HEROES = [
   {
     slug: 'garage-door-repair',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Professional garage door technician in work uniform repairing a residential ' +
       'garage door from the outside, suburban home driveway, daytime, realistic photo style',
   },
   {
     slug: 'spring-repair',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Professional technician in gloves replacing a torsion spring above a residential ' +
       'garage door, close-up on hands and spring mechanism, metal tracks visible, ' +
@@ -56,7 +56,7 @@ const SERVICE_HEROES = [
   },
   {
     slug: 'opener-repair',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Garage door opener motor unit mounted on ceiling being serviced by a technician, ' +
       'inside a residential garage, chain-drive or belt-drive opener visible, ' +
@@ -64,7 +64,7 @@ const SERVICE_HEROES = [
   },
   {
     slug: 'panel-replacement',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Technician removing a damaged dented garage door panel and replacing it with a new ' +
       'matching panel on a residential home exterior, suburban neighborhood, ' +
@@ -72,7 +72,7 @@ const SERVICE_HEROES = [
   },
   {
     slug: 'cable-repair',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Garage door cable drum and steel lifting cable close-up, technician\'s gloved ' +
       'hands tensioning or replacing the cable, metal garage door hardware visible, ' +
@@ -80,7 +80,7 @@ const SERVICE_HEROES = [
   },
   {
     slug: 'emergency-repair',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Garage door repair service van parked in a residential driveway at night, ' +
       'technician in uniform working on a garage door under work lights, emergency call, ' +
@@ -88,14 +88,14 @@ const SERVICE_HEROES = [
   },
   {
     slug: 'new-installation',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'New garage door being installed on a modern suburban home exterior, installation ' +
       'technicians visible with door panels and hardware, daytime, realistic photo style',
   },
   {
     slug: 'maintenance',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Professional garage door technician lubricating and inspecting a residential ' +
       'garage door mechanism, applying lubrication to hinges and rollers, organized ' +
@@ -172,7 +172,7 @@ const GALLERY_ITEMS = [
 const HOMEPAGE_PHOTOS = [
   {
     slug: 'homepage-hero',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Veteran-owned garage door repair company technician in work uniform with an ' +
       'American flag patch on sleeve, working on a residential garage door, ' +
@@ -180,7 +180,7 @@ const HOMEPAGE_PHOTOS = [
   },
   {
     slug: 'homepage-secondary',
-    size: '1792x1024',
+    size: '1536x1024',
     prompt:
       'Small professional garage door repair company service van parked in a ' +
       'residential neighborhood, branded vehicle, Dallas Texas suburban area, ' +
@@ -234,7 +234,7 @@ function sleep(ms) {
   return new Promise(r => setTimeout(r, ms));
 }
 
-async function generateImage(slot, attempt = 1) {
+async function generateAndSaveImage(slot, filePath, attempt = 1) {
   const res = await fetch('https://api.openai.com/v1/images/generations', {
     method: 'POST',
     headers: {
@@ -242,35 +242,31 @@ async function generateImage(slot, attempt = 1) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'dall-e-3',
+      model: 'gpt-image-1',
       prompt: slot.prompt,
       n: 1,
       size: slot.size,
-      quality: 'hd',
-      response_format: 'url',
+      quality: 'high',
+      output_format: 'jpeg',
     }),
-    signal: AbortSignal.timeout(60000),
+    signal: AbortSignal.timeout(120000),
   });
 
   if (!res.ok) {
     const body = await res.text().catch(() => '');
     if (attempt < 3 && (res.status === 429 || res.status >= 500)) {
-      const wait = attempt * 15000;
+      const wait = attempt * 20000;
       process.stdout.write(`\n    ↺ HTTP ${res.status} — retry ${attempt}/2 in ${wait / 1000}s... `);
       await sleep(wait);
-      return generateImage(slot, attempt + 1);
+      return generateAndSaveImage(slot, filePath, attempt + 1);
     }
-    throw new Error(`OpenAI API error ${res.status}: ${body.slice(0, 200)}`);
+    throw new Error(`OpenAI API error ${res.status}: ${body.slice(0, 300)}`);
   }
 
   const json = await res.json();
-  return json.data[0].url;
-}
-
-async function downloadImage(url, filePath) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-  if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const b64 = json.data[0].b64_json;
+  if (!b64) throw new Error('No b64_json in response');
+  const buf = Buffer.from(b64, 'base64');
   fs.writeFileSync(filePath, buf);
   const bytes = fs.statSync(filePath).size;
   if (bytes < 10000) throw new Error(`File suspiciously small (${bytes}B) — likely corrupt`);
@@ -282,7 +278,7 @@ async function downloadImage(url, filePath) {
 async function main() {
   const total = ALL_SLOTS.length;
   console.log('\n╔══════════════════════════════════════════════════════════════╗');
-  console.log('║  DALL-E 3 SITE IMAGE GENERATOR — local service sites         ║');
+  console.log('║  gpt-image-1 SITE IMAGE GENERATOR — local service sites      ║');
   console.log(`║  ${total} slots  |  ${DRY_RUN ? 'DRY RUN (no API calls)              ' : 'LIVE — API credits consumed          '}║`);
   console.log('╚══════════════════════════════════════════════════════════════╝\n');
 
@@ -320,8 +316,7 @@ async function main() {
     }
 
     try {
-      const imageUrl = await generateImage(slot);
-      const bytes = await downloadImage(imageUrl, outFile);
+      const bytes = await generateAndSaveImage(slot, outFile);
       console.log(`✓ ${Math.round(bytes / 1024)}KB`);
       manifest.push({ slug: slot.slug, webPath, status: 'generated' });
     } catch (err) {
@@ -331,7 +326,7 @@ async function main() {
 
     done++;
 
-    // Pace: DALL-E 3 limit is typically 5 images/min; 13s gap keeps us safe
+    // Pace: gpt-image-1 — 13s gap between calls to stay within rate limits
     if (done < total) await sleep(13000);
   }
 
