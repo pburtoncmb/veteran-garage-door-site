@@ -13,19 +13,19 @@ const TEAM = [
     name: 'Owner (Placeholder)',
     role: 'Owner & Lead Technician',
     bio: 'Army veteran with 12 years of service. Founded this company on the values learned in uniform: discipline, integrity, and getting the job done right the first time.',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    image: '/images/generated/about-owner.jpg',
   },
   {
     name: 'Tech Name (Placeholder)',
     role: 'Senior Technician',
     bio: '8 years in residential and commercial garage door service. Certified in all major opener brands and specializes in complex spring system repairs.',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80',
+    image: '/images/generated/about-tech-1.jpg',
   },
   {
     name: 'Tech Name (Placeholder)',
     role: 'Installation Specialist',
     bio: '5 years installing and servicing garage doors across the DFW area. Known for clean installs and attention to detail that customers notice.',
-    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80',
+    image: '/images/generated/about-tech-2.jpg',
   },
 ];
 
@@ -61,7 +61,7 @@ export default function AboutPage() {
           </div>
           <div className="relative">
             <Image
-              src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=800&q=80"
+              src="/images/generated/about-team.jpg"
               alt="Veteran garage door team"
               width={600}
               height={450}

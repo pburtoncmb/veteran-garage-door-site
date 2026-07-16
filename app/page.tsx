@@ -98,7 +98,7 @@ export default function HomePage() {
       <section className="relative bg-navy-900 text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80"
+            src="/images/generated/homepage-hero.jpg"
             alt="Professional garage door"
             fill
             className="object-cover opacity-20"
@@ -199,7 +199,7 @@ export default function HomePage() {
             </div>
             <div className="relative">
               <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+                src="/images/generated/homepage-secondary.jpg"
                 alt="Veteran-owned garage door repair team"
                 width={600}
                 height={450}

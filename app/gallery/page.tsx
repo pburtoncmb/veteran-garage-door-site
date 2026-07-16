@@ -9,15 +9,15 @@ export const metadata: Metadata = {
 };
 
 const GALLERY_ITEMS = [
-  { src: 'https://images.unsplash.com/photo-1572204292164-b35ba943fca7?w=600&q=80', label: 'Spring Replacement — Grand Prairie', tag: 'Spring Repair' },
-  { src: 'https://images.unsplash.com/photo-1534237710431-e2fc698436d0?w=600&q=80', label: 'New Door Installation — Arlington', tag: 'New Install' },
-  { src: 'https://images.unsplash.com/photo-1592595896616-c37162298647?w=600&q=80', label: 'Panel Replacement — Irving', tag: 'Panel' },
-  { src: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&q=80', label: 'New Double Door — Dallas', tag: 'New Install' },
-  { src: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=600&q=80', label: 'Opener Upgrade — Mansfield', tag: 'Opener' },
-  { src: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80', label: 'Cable & Spring — Duncanville', tag: 'Repair' },
-  { src: 'https://images.unsplash.com/photo-1556909172-8c2f041fca1e?w=600&q=80', label: 'Emergency Repair — Cedar Hill', tag: 'Emergency' },
-  { src: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=600&q=80', label: 'Annual Tune-Up — Mesquite', tag: 'Maintenance' },
-  { src: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80', label: 'Commercial Repair — Garland', tag: 'Commercial' },
+  { src: '/images/generated/gallery-spring-replacement.jpg', label: 'Spring Replacement — Grand Prairie', tag: 'Spring Repair' },
+  { src: '/images/generated/gallery-new-door-installation.jpg', label: 'New Door Installation — Arlington', tag: 'New Install' },
+  { src: '/images/generated/gallery-panel-replacement.jpg', label: 'Panel Replacement — Irving', tag: 'Panel' },
+  { src: '/images/generated/gallery-new-double-door.jpg', label: 'New Double Door — Dallas', tag: 'New Install' },
+  { src: '/images/generated/gallery-opener-upgrade.jpg', label: 'Opener Upgrade — Mansfield', tag: 'Opener' },
+  { src: '/images/generated/gallery-cable-spring.jpg', label: 'Cable & Spring — Duncanville', tag: 'Repair' },
+  { src: '/images/generated/gallery-emergency-repair.jpg', label: 'Emergency Repair — Cedar Hill', tag: 'Emergency' },
+  { src: '/images/generated/gallery-annual-tuneup.jpg', label: 'Annual Tune-Up — Mesquite', tag: 'Maintenance' },
+  { src: '/images/generated/gallery-commercial-repair.jpg', label: 'Commercial Repair — Garland', tag: 'Commercial' },
 ];
 
 export default function GalleryPage() {
