@@ -1,21 +1,55 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { SITE_CONFIG } from '@/lib/config';
 
-const SERVICE_TIERS = SITE_CONFIG.serviceTiers;
+interface ServiceTier {
+  id: string;
+  name: string;
+  description: string;
+  price_display: string;
+  frequency: string;
+  features: string[];
+  popular: boolean;
+  flowglad_price_slug: string;
+}
+
+// Static fallback — mirrors config.ts serviceTiers, used if DB is unreachable
+const STATIC_TIERS: ServiceTier[] = SITE_CONFIG.serviceTiers.map((t) => ({
+  id: t.flowgladPriceSlug,
+  name: t.name,
+  description: t.description,
+  price_display: t.price,
+  frequency: t.frequency,
+  features: [...t.features],
+  popular: t.popular,
+  flowglad_price_slug: t.flowgladPriceSlug,
+}));
 
 export default function CheckoutPage() {
-  const [selectedTier, setSelectedTier] = useState<string>('');
+  const [tiers, setTiers] = useState<ServiceTier[]>(STATIC_TIERS);
+  const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
+  // Load services from DB on mount — falls back to static if unavailable
+  useEffect(() => {
+    fetch('/api/services')
+      .then((r) => r.json() as Promise<{ services: ServiceTier[] }>)
+      .then(({ services }) => {
+        if (services?.length) {
+          setTiers(services.map((s) => ({ ...s, id: s.flowglad_price_slug })));
+        }
+      })
+      .catch(() => { /* keep static fallback */ });
+  }, []);
+
   // Handle Flowglad redirect
   async function handleCheckout() {
-    if (!selectedTier || !email || !name) {
+    if (!selectedSlug || !email || !name) {
       setError('Please fill in your name, email, and select a service.');
       return;
     }
@@ -27,11 +61,11 @@ export default function CheckoutPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tier: selectedTier,
+          priceSlug: selectedSlug,
           email,
           businessName: name,
-          successUrl: `${window.location.origin}/checkout?status=success&tier=${selectedTier}`,
-          cancelUrl: `${window.location.origin}/checkout?tier=${selectedTier}`,
+          successUrl: `${window.location.origin}/checkout?status=success`,
+          cancelUrl: `${window.location.origin}/checkout`,
         }),
       });
 
@@ -71,12 +105,12 @@ export default function CheckoutPage() {
             1. Choose Your Service
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-            {SERVICE_TIERS.map((tier) => (
+            {tiers.map((tier) => (
               <button
                 key={tier.id}
-                onClick={() => setSelectedTier(tier.id)}
+                onClick={() => setSelectedSlug(tier.flowglad_price_slug)}
                 className={`text-left border-2 rounded-xl p-5 transition-all ${
-                  selectedTier === tier.id
+                  selectedSlug === tier.flowglad_price_slug
                     ? 'border-accent bg-accent/5'
                     : 'border-steel-200 hover:border-navy-400'
                 }`}
@@ -90,12 +124,14 @@ export default function CheckoutPage() {
                       )}
                     </div>
                     <div className="flex items-baseline gap-2">
-                      <p className="text-accent font-bold text-lg">{tier.price}</p>
-                      <span className="text-xs text-steel-400">{tier.frequency}</span>
+                      <p className="text-accent font-bold text-lg">{tier.price_display}</p>
+                      <span className="text-xs text-steel-400">
+                        {tier.frequency === 'recurring' ? 'Recurring' : 'One-time'}
+                      </span>
                     </div>
                   </div>
                   <div className={`w-5 h-5 rounded-full border-2 flex-shrink-0 mt-1 ${
-                    selectedTier === tier.id ? 'border-accent bg-accent' : 'border-steel-300'
+                    selectedSlug === tier.flowglad_price_slug ? 'border-accent bg-accent' : 'border-steel-300'
                   }`} />
                 </div>
                 <p className="text-steel-600 text-sm mb-3">{tier.description}</p>
