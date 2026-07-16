@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { SITE_CONFIG } from '@/lib/config';
+import WavingFlag from '@/components/WavingFlag';
 
 const SERVICES = [
   {
@@ -96,6 +97,10 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative bg-navy-900 text-white overflow-hidden">
+        {/* Waving US flag — patriotic background layer */}
+        <div className="absolute inset-0">
+          <WavingFlag className="w-full h-full opacity-30" />
+        </div>
         <div className="absolute inset-0">
           <Image
             src="/images/generated/homepage-hero.jpg"
