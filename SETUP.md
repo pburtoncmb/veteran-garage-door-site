@@ -86,6 +86,29 @@ async onCheckoutCompleted(data) {
 }
 ```
 
+## 8. Set Up Professional Email (Zoho Mail — Free)
+
+Every buyer should have a professional email (`contact@yourdomain.com`) instead of a personal Gmail. Zoho Mail free tier supports up to 5 users on a custom domain at no cost.
+
+**Step-by-step:**
+
+1. **Sign up at [zoho.com/mail](https://www.zoho.com/mail/)** — choose "Free Plan" (5 users, 5GB/user)
+2. **Add your domain** — enter the domain your site runs on (e.g. `veterangaragedoorvets.com`)
+3. **Verify domain ownership** — Zoho will give you a TXT record to add at your registrar (GoDaddy, Namecheap, Cloudflare, etc.). Takes 5–10 min to propagate.
+4. **Add MX records** — Zoho provides 2 MX records to add at your registrar. This routes incoming email to Zoho.
+5. **Create your mailbox** — e.g. `contact@yourdomain.com`, `info@yourdomain.com`, or `[yourname]@yourdomain.com`
+6. **Update `lib/config.ts`** — replace the placeholder email with your new Zoho address
+7. **Set `BUSINESS_NOTIFICATION_EMAIL`** in Vercel env vars to your Zoho address so payment notifications land in your professional inbox
+
+**Total cost:** $0. No credit card required on Zoho's free plan.
+
+**DNS changes required:** Yes — MX records + 1 TXT verification record at your domain registrar. Takes 15–30 minutes total, including propagation.
+
+**Optional — SMTP for outbound forms:** If you want contact form submissions to send from your Zoho address (instead of a transactional provider like Resend), Zoho SMTP is available free:
+- Host: `smtp.zoho.com`, Port: `587`, TLS enabled
+- Credentials: your Zoho email + app-specific password (generate in Zoho settings)
+- Wire into `app/api/contact/route.ts` using Nodemailer
+
 ## Pages
 
 | Route | Description |
