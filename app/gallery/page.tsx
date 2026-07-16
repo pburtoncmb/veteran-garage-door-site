@@ -9,15 +9,15 @@ export const metadata: Metadata = {
 };
 
 const GALLERY_ITEMS = [
-  { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80', label: 'Spring Replacement — Grand Prairie', tag: 'Spring Repair' },
-  { src: 'https://images.unsplash.com/photo-1570129477492-45c003dc37c2?w=600&q=80', label: 'New Door Installation — Arlington', tag: 'New Install' },
-  { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80', label: 'Panel Replacement — Irving', tag: 'Panel' },
-  { src: 'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=600&q=80', label: 'New Double Door — Dallas', tag: 'New Install' },
-  { src: 'https://images.unsplash.com/photo-1566836610593-62b4c3f7f99e?w=600&q=80', label: 'Opener Upgrade — Mansfield', tag: 'Opener' },
-  { src: 'https://images.unsplash.com/photo-1504222490345-c075b4c94588?w=600&q=80', label: 'Cable & Spring — Duncanville', tag: 'Repair' },
-  { src: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=600&q=80', label: 'Emergency Repair — Cedar Hill', tag: 'Emergency' },
-  { src: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80', label: 'Annual Tune-Up — Mesquite', tag: 'Maintenance' },
-  { src: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80', label: 'Commercial Repair — Garland', tag: 'Commercial' },
+  { src: 'https://images.unsplash.com/photo-1572204292164-b35ba943fca7?w=600&q=80', label: 'Spring Replacement — Grand Prairie', tag: 'Spring Repair' },
+  { src: 'https://images.unsplash.com/photo-1534237710431-e2fc698436d0?w=600&q=80', label: 'New Door Installation — Arlington', tag: 'New Install' },
+  { src: 'https://images.unsplash.com/photo-1592595896616-c37162298647?w=600&q=80', label: 'Panel Replacement — Irving', tag: 'Panel' },
+  { src: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&q=80', label: 'New Double Door — Dallas', tag: 'New Install' },
+  { src: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=600&q=80', label: 'Opener Upgrade — Mansfield', tag: 'Opener' },
+  { src: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80', label: 'Cable & Spring — Duncanville', tag: 'Repair' },
+  { src: 'https://images.unsplash.com/photo-1556909172-8c2f041fca1e?w=600&q=80', label: 'Emergency Repair — Cedar Hill', tag: 'Emergency' },
+  { src: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=600&q=80', label: 'Annual Tune-Up — Mesquite', tag: 'Maintenance' },
+  { src: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80', label: 'Commercial Repair — Garland', tag: 'Commercial' },
 ];
 
 export default function GalleryPage() {

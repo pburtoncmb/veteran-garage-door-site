@@ -18,10 +18,10 @@
 
 const SERVICE_HEROES = {
   'garage-door-repair': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80',
-  'spring-repair':      'https://images.unsplash.com/photo-1504222490345-c075b4c94588?w=1200&q=80',
-  'opener-repair':      'https://images.unsplash.com/photo-1566836610593-62b4c3f7f99e?w=1200&q=80',
-  'panel-replacement':  'https://images.unsplash.com/photo-1570129477492-45c003dc37c2?w=1200&q=80',
-  'cable-repair':       'https://images.unsplash.com/photo-1504222490345-c075b4c94588?w=1200&q=80',
+  'spring-repair':      'https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=1200&q=80',
+  'opener-repair':      'https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?w=1200&q=80',
+  'panel-replacement':  'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1200&q=80',
+  'cable-repair':       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80',
   'emergency-repair':   'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1200&q=80',
   'new-installation':   'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=1200&q=80',
   'maintenance':        'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80',
@@ -40,15 +40,15 @@ const ABOUT_PHOTOS = [
 ];
 
 const GALLERY_ITEMS = [
-  { url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80', label: 'Spring Replacement — Grand Prairie' },
-  { url: 'https://images.unsplash.com/photo-1570129477492-45c003dc37c2?w=600&q=80', label: 'New Door Installation — Arlington' },
-  { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80', label: 'Panel Replacement — Irving' },
-  { url: 'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=600&q=80', label: 'New Double Door — Dallas' },
-  { url: 'https://images.unsplash.com/photo-1566836610593-62b4c3f7f99e?w=600&q=80', label: 'Opener Upgrade — Mansfield' },
-  { url: 'https://images.unsplash.com/photo-1504222490345-c075b4c94588?w=600&q=80', label: 'Cable & Spring — Duncanville' },
-  { url: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=600&q=80', label: 'Emergency Repair — Cedar Hill' },
-  { url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80', label: 'Annual Tune-Up — Mesquite' },
-  { url: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80', label: 'Commercial Repair — Garland' },
+  { url: 'https://images.unsplash.com/photo-1572204292164-b35ba943fca7?w=600&q=80', label: 'Spring Replacement — Grand Prairie' },
+  { url: 'https://images.unsplash.com/photo-1534237710431-e2fc698436d0?w=600&q=80', label: 'New Door Installation — Arlington' },
+  { url: 'https://images.unsplash.com/photo-1592595896616-c37162298647?w=600&q=80', label: 'Panel Replacement — Irving' },
+  { url: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=600&q=80', label: 'New Double Door — Dallas' },
+  { url: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=600&q=80', label: 'Opener Upgrade — Mansfield' },
+  { url: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80', label: 'Cable & Spring — Duncanville' },
+  { url: 'https://images.unsplash.com/photo-1556909172-8c2f041fca1e?w=600&q=80', label: 'Emergency Repair — Cedar Hill' },
+  { url: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=600&q=80', label: 'Annual Tune-Up — Mesquite' },
+  { url: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80', label: 'Commercial Repair — Garland' },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
