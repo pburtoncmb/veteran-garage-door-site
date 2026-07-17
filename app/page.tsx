@@ -10,6 +10,7 @@ const SERVICES = [
     title: 'Garage Door Repair',
     desc: 'Fast diagnosis and lasting repairs for all door brands and models.',
     price: 'From $125',
+    image: '/images/garage-door-repair.jpg',
   },
   {
     href: '/services/spring-repair',
@@ -17,6 +18,7 @@ const SERVICES = [
     title: 'Spring Repair & Replacement',
     desc: 'Torsion and extension springs replaced safely by certified technicians.',
     price: 'From $200',
+    image: '/images/spring-repair.jpg',
   },
   {
     href: '/services/opener-repair',
@@ -24,6 +26,7 @@ const SERVICES = [
     title: 'Opener Repair & Installation',
     desc: 'All brands — LiftMaster, Chamberlain, Genie, and more.',
     price: 'From $150',
+    image: '/images/opener-repair.jpg',
   },
   {
     href: '/services/panel-replacement',
@@ -31,6 +34,7 @@ const SERVICES = [
     title: 'Panel Replacement',
     desc: 'Restore curb appeal with precision-matched panel replacements.',
     price: 'From $250',
+    image: '/images/panel-replacement.jpg',
   },
   {
     href: '/services/cable-repair',
@@ -38,6 +42,7 @@ const SERVICES = [
     title: 'Cable Repair',
     desc: 'Broken cables cause dangerous imbalance — we fix them fast.',
     price: 'From $150',
+    image: '/images/cable-repair.jpg',
   },
   {
     href: '/services/emergency-repair',
@@ -45,6 +50,7 @@ const SERVICES = [
     title: '24/7 Emergency Repair',
     desc: 'Stuck door? Car trapped? We respond day, night, weekends, holidays.',
     price: 'Call for pricing',
+    image: '/images/emergency-repair.jpg',
   },
   {
     href: '/services/new-installation',
@@ -52,6 +58,7 @@ const SERVICES = [
     title: 'New Door Installation',
     desc: 'Single, double, custom, and insulated garage doors installed right.',
     price: 'From $800',
+    image: '/images/new-installation.jpg',
   },
   {
     href: '/services/maintenance',
@@ -59,6 +66,7 @@ const SERVICES = [
     title: 'Maintenance Plans',
     desc: 'Annual tune-ups to catch problems before they become emergencies.',
     price: 'From $99/year',
+    image: '/images/maintenance.jpg',
   },
 ];
 
@@ -161,13 +169,19 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map((service) => (
-              <Link key={service.href} href={service.href} className="card group hover:-translate-y-1 transition-transform duration-200">
-                <div className="text-4xl mb-3">{service.icon}</div>
-                <h3 className="font-heading font-bold text-navy-900 text-lg uppercase tracking-wide mb-2 group-hover:text-accent transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-steel-600 text-sm mb-3">{service.desc}</p>
-                <p className="text-accent font-semibold text-sm">{service.price}</p>
+              <Link key={service.href} href={service.href} className="card group hover:-translate-y-1 transition-transform duration-200 relative overflow-hidden">
+                <div
+                  className="absolute inset-0 bg-cover bg-center opacity-5"
+                  style={{ backgroundImage: `url('${service.image}')` }}
+                />
+                <div className="relative">
+                  <div className="text-4xl mb-3">{service.icon}</div>
+                  <h3 className="font-heading font-bold text-navy-900 text-lg uppercase tracking-wide mb-2 group-hover:text-accent transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-steel-600 text-sm mb-3">{service.desc}</p>
+                  <p className="text-accent font-semibold text-sm">{service.price}</p>
+                </div>
               </Link>
             ))}
           </div>
