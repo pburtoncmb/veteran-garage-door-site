@@ -97,16 +97,16 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative bg-navy-900 text-white overflow-hidden">
-        {/* Waving US flag — patriotic background layer */}
+        {/* Waving US flag — very subtle patriotic texture behind the hero photo */}
         <div className="absolute inset-0">
-          <WavingFlag className="w-full h-full opacity-30" />
+          <WavingFlag className="w-full h-full opacity-10" />
         </div>
         <div className="absolute inset-0">
           <Image
             src="/images/generated/homepage-hero.jpg"
             alt="Professional garage door"
             fill
-            className="object-cover opacity-20"
+            className="object-cover opacity-50"
             priority
           />
         </div>
