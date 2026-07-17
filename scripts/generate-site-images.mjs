@@ -43,7 +43,7 @@ const SERVICE_HEROES = [
     slug: 'garage-door-repair',
     size: '1536x1024',
     prompt:
-      'Professional garage door technician in work uniform repairing a residential ' +
+      'Professional Black male garage door technician in work uniform repairing a residential ' +
       'garage door from the outside, suburban home driveway, daytime, realistic photo style',
   },
   {
@@ -66,9 +66,9 @@ const SERVICE_HEROES = [
     slug: 'panel-replacement',
     size: '1536x1024',
     prompt:
-      'Technician removing a damaged dented garage door panel and replacing it with a new ' +
-      'matching panel on a residential home exterior, suburban neighborhood, ' +
-      'realistic photo style',
+      'New matching garage door panel securely fitted and flush with adjacent panels on ' +
+      'a residential home exterior, technician in work uniform nearby, seamless install ' +
+      'result, no gaps or misalignment, suburban neighborhood, realistic photo style',
   },
   {
     slug: 'cable-repair',
@@ -83,7 +83,7 @@ const SERVICE_HEROES = [
     size: '1536x1024',
     prompt:
       'Garage door repair service van parked in a residential driveway at night, ' +
-      'technician in uniform working on a garage door under work lights, emergency call, ' +
+      'Hispanic male technician in uniform working on a garage door under work lights, emergency call, ' +
       'realistic photo style',
   },
   {
@@ -97,7 +97,7 @@ const SERVICE_HEROES = [
     slug: 'maintenance',
     size: '1536x1024',
     prompt:
-      'Professional garage door technician lubricating and inspecting a residential ' +
+      'Professional white male garage door technician lubricating and inspecting a residential ' +
       'garage door mechanism, applying lubrication to hinges and rollers, organized ' +
       'professional work, realistic photo style',
   },
@@ -174,7 +174,7 @@ const HOMEPAGE_PHOTOS = [
     slug: 'homepage-hero',
     size: '1536x1024',
     prompt:
-      'Veteran-owned garage door repair company technician in work uniform with an ' +
+      'Veteran-owned garage door repair company Black male technician in work uniform with an ' +
       'American flag patch on sleeve, working on a residential garage door, ' +
       'professional trustworthy impression, daytime suburban setting, realistic photo',
   },
@@ -193,31 +193,31 @@ const ABOUT_PHOTOS = [
     slug: 'about-owner',
     size: '1024x1024',
     prompt:
-      'Portrait of a middle-aged male veteran garage door technician in work uniform, ' +
-      'professional headshot outdoors, confident friendly expression, ' +
+      'Portrait of a middle-aged Black male veteran garage door technician in work uniform, ' +
+      'professional headshot outdoors, confident friendly expression, American flag patch on sleeve, ' +
       'realistic photo style',
   },
   {
     slug: 'about-tech-1',
     size: '1024x1024',
     prompt:
-      'Portrait of a male garage door repair technician in work uniform, ' +
+      'Portrait of a Hispanic male garage door repair technician in his 30s in work uniform, ' +
       'professional headshot, friendly professional expression, realistic photo style',
   },
   {
     slug: 'about-tech-2',
     size: '1024x1024',
     prompt:
-      'Portrait of a male garage door repair technician in work gear outdoors, ' +
+      'Portrait of a white male garage door repair technician in work gear outdoors, ' +
       'professional headshot, natural outdoor light, realistic photo style',
   },
   {
     slug: 'about-team',
     size: '1024x1024',
     prompt:
-      'Small team of two or three garage door repair technicians in matching work ' +
-      'uniforms, standing together in front of a service van, professional group ' +
-      'photo, realistic photo style',
+      'Small diverse team of three garage door repair technicians — a Black man, a Hispanic man, ' +
+      'and a white man — in matching work uniforms, standing together in front of a service van, ' +
+      'professional group photo, realistic photo style',
   },
 ];
 
