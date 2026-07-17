@@ -48,7 +48,7 @@ const SERVICES = [
   },
   {
     href: '/services/new-installation',
-    icon: '🚪',
+    icon: '🏗️',
     title: 'New Door Installation',
     desc: 'Single, double, custom, and insulated garage doors installed right.',
     price: 'From $800',
