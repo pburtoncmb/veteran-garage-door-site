@@ -10,7 +10,7 @@ const SERVICES = [
     title: 'Garage Door Repair',
     desc: 'Fast diagnosis and lasting repairs for all door brands and models.',
     price: 'From $125',
-    image: '/images/garage-door-repair.jpg',
+    image: '/images/services/garage-door-repair.jpg',
   },
   {
     href: '/services/spring-repair',
@@ -18,7 +18,7 @@ const SERVICES = [
     title: 'Spring Repair & Replacement',
     desc: 'Torsion and extension springs replaced safely by certified technicians.',
     price: 'From $200',
-    image: '/images/spring-repair.jpg',
+    image: '/images/services/spring-repair.jpg',
   },
   {
     href: '/services/opener-repair',
@@ -26,7 +26,7 @@ const SERVICES = [
     title: 'Opener Repair & Installation',
     desc: 'All brands — LiftMaster, Chamberlain, Genie, and more.',
     price: 'From $150',
-    image: '/images/opener-repair.jpg',
+    image: '/images/services/opener-repair.jpg',
   },
   {
     href: '/services/panel-replacement',
@@ -34,7 +34,7 @@ const SERVICES = [
     title: 'Panel Replacement',
     desc: 'Restore curb appeal with precision-matched panel replacements.',
     price: 'From $250',
-    image: '/images/panel-replacement.jpg',
+    image: '/images/services/panel-replacement.jpg',
   },
   {
     href: '/services/cable-repair',
@@ -42,7 +42,7 @@ const SERVICES = [
     title: 'Cable Repair',
     desc: 'Broken cables cause dangerous imbalance — we fix them fast.',
     price: 'From $150',
-    image: '/images/cable-repair.jpg',
+    image: '/images/services/cable-repair.jpg',
   },
   {
     href: '/services/emergency-repair',
@@ -50,7 +50,7 @@ const SERVICES = [
     title: '24/7 Emergency Repair',
     desc: 'Stuck door? Car trapped? We respond day, night, weekends, holidays.',
     price: 'Call for pricing',
-    image: '/images/emergency-repair.jpg',
+    image: '/images/services/emergency-repair.jpg',
   },
   {
     href: '/services/new-installation',
@@ -58,7 +58,7 @@ const SERVICES = [
     title: 'New Door Installation',
     desc: 'Single, double, custom, and insulated garage doors installed right.',
     price: 'From $800',
-    image: '/images/new-installation.jpg',
+    image: '/images/services/new-installation.jpg',
   },
   {
     href: '/services/maintenance',
@@ -66,7 +66,7 @@ const SERVICES = [
     title: 'Maintenance Plans',
     desc: 'Annual tune-ups to catch problems before they become emergencies.',
     price: 'From $99/year',
-    image: '/images/maintenance.jpg',
+    image: '/images/services/maintenance.jpg',
   },
 ];
 
