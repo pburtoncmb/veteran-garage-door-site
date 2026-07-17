@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// Draws a waving US flag on a canvas using sine-wave slice deformation.
-// Each vertical slice is shifted by a time-varying sine offset, creating
-// a convincing fabric-wave effect without any external dependencies.
+// Draws a waving US flag on a canvas using sine-wave deformation.
+// Stripes are drawn as smooth wave-shaped paths (not per-slice rectangles)
+// to avoid staircase aliasing at stripe boundaries.
 export default function WavingFlag({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -18,7 +18,8 @@ export default function WavingFlag({ className }: { className?: string }) {
       if (!canvas) return;
       canvas.width = canvas.offsetWidth * window.devicePixelRatio;
       canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-      ctx!.scale(window.devicePixelRatio, window.devicePixelRatio);
+      // setTransform resets before applying DPR scale (ctx.scale would accumulate)
+      ctx!.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
     }
     resize();
 
@@ -32,76 +33,101 @@ export default function WavingFlag({ className }: { className?: string }) {
       const H = canvas.offsetHeight;
       ctx.clearRect(0, 0, W, H);
 
-      const SLICES = 100;
-      const sliceW = W / SLICES;
-
-      // Flag proportions (official US flag ratio is 1.9:1)
-      const flagH = H;
-      const flagW = W;
       const STRIPES = 13;
-      const stripeH = flagH / STRIPES;
-      const cantonW = flagW * 0.4;
+      const stripeH = H / STRIPES;
+      const cantonW = W * 0.4;
       const cantonH = stripeH * 7;
 
-      // Wave parameters
-      const waveAmp = flagH * 0.04;   // vertical displacement amplitude
-      const waveFreq = 2.5;           // wave cycles across the flag
-      const waveSpeed = 1.8;          // radians per second
-      const shadingAmp = 0.18;        // brightness modulation for fabric shading
+      const waveAmp = H * 0.04;
+      const waveFreq = 2.5;
+      const waveSpeed = 1.8;
+      const shadingAmp = 0.18;
+      const CURVE_SEGS = 150;
 
-      for (let i = 0; i < SLICES; i++) {
-        const x = i * sliceW;
-        const phase = (i / SLICES) * Math.PI * 2 * waveFreq - t * waveSpeed;
-        const yOff = Math.sin(phase) * waveAmp;
-        const shading = 1 - Math.sin(phase + Math.PI / 2) * shadingAmp;
+      function getPhase(x: number) {
+        return (x / W) * Math.PI * 2 * waveFreq - t * waveSpeed;
+      }
+      function getYOff(x: number) {
+        return Math.sin(getPhase(x)) * waveAmp;
+      }
+      function getShading(x: number) {
+        return 1 - Math.sin(getPhase(x) + Math.PI / 2) * shadingAmp;
+      }
 
-        ctx.save();
-        ctx.translate(x, yOff);
+      // Build a horizontal gradient that tracks the wave shading per-column
+      function makeGrad(y: number, r: number, g: number, b: number, xMax: number): CanvasGradient {
+        const grad = ctx!.createLinearGradient(0, y, xMax, y);
+        const STOPS = 24;
+        for (let i = 0; i <= STOPS; i++) {
+          const x = (i / STOPS) * xMax;
+          const sh = getShading(x);
+          grad.addColorStop(
+            i / STOPS,
+            `rgb(${Math.round(r * sh)},${Math.round(g * sh)},${Math.round(b * sh)})`
+          );
+        }
+        return grad;
+      }
 
-        // Clip to this vertical slice
+      // Draw each stripe as a smooth wave-shaped closed path (no staircase edges)
+      for (let s = 0; s < STRIPES; s++) {
+        const isRed = s % 2 === 0;
+        const yTop = s * stripeH;
+        const yBot = (s + 1) * stripeH;
+        const [r, g, b] = isRed ? [178, 34, 52] : [255, 255, 255];
+
         ctx.beginPath();
-        ctx.rect(0, -flagH, sliceW + 1, flagH * 3);
-        ctx.clip();
-
-        // Draw 13 stripes
-        for (let s = 0; s < STRIPES; s++) {
-          const isRed = s % 2 === 0;
-          const [r, g, b] = isRed ? [178, 34, 52] : [255, 255, 255];
-          ctx.fillStyle = `rgb(${Math.round(r * shading)},${Math.round(g * shading)},${Math.round(b * shading)})`;
-          ctx.fillRect(0, s * stripeH, sliceW + 1, stripeH + 0.5);
+        ctx.moveTo(0, yTop + getYOff(0));
+        for (let i = 1; i <= CURVE_SEGS; i++) {
+          const x = (i / CURVE_SEGS) * W;
+          ctx.lineTo(x, yTop + getYOff(x));
         }
-
-        // Draw canton (blue union) if this slice overlaps it
-        if (x < cantonW) {
-          const [r, g, b] = [60, 59, 110];
-          ctx.fillStyle = `rgb(${Math.round(r * shading)},${Math.round(g * shading)},${Math.round(b * shading)})`;
-          const cw = Math.min(sliceW + 1, cantonW - x);
-          ctx.fillRect(0, 0, cw, cantonH);
-
-          // 50 stars: 5 rows of 6, 4 rows of 5, alternating
-          const starR = Math.max(1.5, flagH / 160);
-          const starRows = 9;
-          const rowOf6 = [0, 2, 4, 6, 8];
-          const colsFor = (row: number) => rowOf6.includes(row) ? 6 : 5;
-          const rowH = cantonH / (starRows + 1);
-          const col6W = cantonW / 7;
-          const col5W = cantonW / 6;
-
-          ctx.fillStyle = `rgb(${Math.round(255 * shading)},${Math.round(255 * shading)},${Math.round(255 * shading)})`;
-          for (let row = 0; row < starRows; row++) {
-            const cols = colsFor(row);
-            const colW = cols === 6 ? col6W : col5W;
-            const sy = (row + 1) * rowH;
-            for (let col = 0; col < cols; col++) {
-              const sx = (col + 1) * colW - x;
-              if (sx >= 0 && sx <= cw) {
-                drawStar(ctx, sx, sy, starR);
-              }
-            }
-          }
+        for (let i = CURVE_SEGS; i >= 0; i--) {
+          const x = (i / CURVE_SEGS) * W;
+          ctx.lineTo(x, yBot + getYOff(x));
         }
+        ctx.closePath();
+        ctx.fillStyle = makeGrad(yTop + stripeH / 2, r, g, b, W);
+        ctx.fill();
+      }
 
-        ctx.restore();
+      // Canton (blue union) — wave-shaped path
+      ctx.beginPath();
+      ctx.moveTo(0, getYOff(0));
+      for (let i = 1; i <= CURVE_SEGS; i++) {
+        const x = (i / CURVE_SEGS) * cantonW;
+        ctx.lineTo(x, getYOff(x));
+      }
+      ctx.lineTo(cantonW, cantonH + getYOff(cantonW));
+      for (let i = CURVE_SEGS - 1; i >= 0; i--) {
+        const x = (i / CURVE_SEGS) * cantonW;
+        ctx.lineTo(x, cantonH + getYOff(x));
+      }
+      ctx.closePath();
+      ctx.fillStyle = makeGrad(cantonH / 2, 60, 59, 110, cantonW);
+      ctx.fill();
+
+      // Stars — sized relative to canton height; properly placed and waved
+      // Official ratio: star outer radius ≈ canton_height / 52
+      const starR = Math.max(4, cantonH / 52);
+      const starRows = 9;
+      const rowOf6 = new Set([0, 2, 4, 6, 8]);
+      const rowH = cantonH / (starRows + 1);
+      const col6W = cantonW / 7;
+      const col5W = cantonW / 6;
+
+      for (let row = 0; row < starRows; row++) {
+        const isRow6 = rowOf6.has(row);
+        const cols = isRow6 ? 6 : 5;
+        const colW = isRow6 ? col6W : col5W;
+        const sy = (row + 1) * rowH;
+        for (let col = 0; col < cols; col++) {
+          const sx = (col + 1) * colW;
+          const sh = getShading(sx);
+          const bright = Math.round(255 * sh);
+          ctx.fillStyle = `rgb(${bright},${bright},${bright})`;
+          drawStar(ctx, sx, sy + getYOff(sx), starR);
+        }
       }
 
       raf = requestAnimationFrame(draw);
@@ -126,7 +152,7 @@ export default function WavingFlag({ className }: { className?: string }) {
 function drawStar(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
   const spikes = 5;
   const inner = r * 0.4;
-  let rot = (-Math.PI / 2) + (Math.PI / spikes);
+  let rot = -Math.PI / 2; // start at top point
   ctx.beginPath();
   for (let i = 0; i < spikes * 2; i++) {
     const radius = i % 2 === 0 ? r : inner;
