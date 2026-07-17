@@ -20,21 +20,21 @@ const SERVICES = [
   },
   {
     href: '/services/opener-repair',
-    icon: '📡',
+    icon: '⚙️',
     title: 'Opener Repair & Installation',
     desc: 'All brands — LiftMaster, Chamberlain, Genie, and more.',
     price: 'From $150',
   },
   {
     href: '/services/panel-replacement',
-    icon: '🪟',
+    icon: '🔲',
     title: 'Panel Replacement',
     desc: 'Restore curb appeal with precision-matched panel replacements.',
     price: 'From $250',
   },
   {
     href: '/services/cable-repair',
-    icon: '🔗',
+    icon: '🪢',
     title: 'Cable Repair',
     desc: 'Broken cables cause dangerous imbalance — we fix them fast.',
     price: 'From $150',
@@ -48,7 +48,7 @@ const SERVICES = [
   },
   {
     href: '/services/new-installation',
-    icon: '🏠',
+    icon: '🚪',
     title: 'New Door Installation',
     desc: 'Single, double, custom, and insulated garage doors installed right.',
     price: 'From $800',
