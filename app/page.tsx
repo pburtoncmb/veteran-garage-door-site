@@ -169,17 +169,19 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map((service) => (
-              <Link key={service.href} href={service.href} className="card group hover:-translate-y-1 transition-transform duration-200 relative overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center opacity-5"
-                  style={{ backgroundImage: `url('${service.image}')` }}
-                />
+              <Link
+                key={service.href}
+                href={service.href}
+                className="card group hover:-translate-y-1 transition-transform duration-200 relative overflow-hidden"
+                style={{ backgroundImage: `url('${service.image}')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+              >
+                <div className="absolute inset-0 bg-navy-900/75" />
                 <div className="relative">
                   <div className="text-4xl mb-3">{service.icon}</div>
-                  <h3 className="font-heading font-bold text-navy-900 text-lg uppercase tracking-wide mb-2 group-hover:text-accent transition-colors">
+                  <h3 className="font-heading font-bold text-white text-lg uppercase tracking-wide mb-2 group-hover:text-accent transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-steel-600 text-sm mb-3">{service.desc}</p>
+                  <p className="text-steel-200 text-sm mb-3">{service.desc}</p>
                   <p className="text-accent font-semibold text-sm">{service.price}</p>
                 </div>
               </Link>
