@@ -108,8 +108,8 @@ export default function WavingFlag({ className }: { className?: string }) {
       ctx.fill();
 
       // Stars — sized relative to canton height; properly placed and waved
-      // Official ratio: star outer radius ≈ canton_height / 52
-      const starR = Math.max(4, cantonH / 52);
+      // Official US flag spec: star diameter = 0.0616 × flag height → radius ≈ cantonH / 17.5
+      const starR = Math.max(3, cantonH / 17.5);
       const starRows = 9;
       const rowOf6 = new Set([0, 2, 4, 6, 8]);
       const rowH = cantonH / (starRows + 1);
