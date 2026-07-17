@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getAllServices } from '@/lib/services';
 import { SITE_CONFIG } from '@/lib/config';
@@ -26,23 +25,21 @@ export default function ServicesPage() {
       <section className="py-20 px-4 bg-steel-50">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`} className="card group overflow-hidden p-0 hover:-translate-y-1 transition-transform duration-200">
-              <div className="relative h-48 overflow-hidden">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-6">
-                <h2 className="font-heading font-bold text-navy-900 text-xl uppercase tracking-wide mb-2 group-hover:text-accent transition-colors">
+            <Link
+              key={service.slug}
+              href={`/services/${service.slug}`}
+              className="card group overflow-hidden p-0 hover:-translate-y-1 transition-transform duration-200 relative flex flex-col justify-end min-h-64"
+              style={{ backgroundImage: `url('${service.image}')`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+            >
+              <div className="absolute inset-0 bg-navy-900/75 group-hover:bg-navy-900/65 transition-colors duration-200" />
+              <div className="relative p-6">
+                <h2 className="font-heading font-bold text-white text-xl uppercase tracking-wide mb-2 group-hover:text-accent transition-colors">
                   {service.title}
                 </h2>
-                <p className="text-steel-600 text-sm mb-4">{service.shortDesc}</p>
+                <p className="text-steel-200 text-sm mb-4">{service.shortDesc}</p>
                 <div className="flex items-center justify-between">
                   <span className="text-accent font-semibold text-sm">{service.priceRange}</span>
-                  <span className="text-navy-700 font-semibold text-sm">Learn More →</span>
+                  <span className="text-white font-semibold text-sm">Learn More →</span>
                 </div>
               </div>
             </Link>
