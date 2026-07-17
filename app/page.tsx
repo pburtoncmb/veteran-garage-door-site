@@ -99,7 +99,7 @@ export default function HomePage() {
       <section className="relative bg-navy-900 text-white overflow-hidden">
         {/* Waving US flag — very subtle patriotic texture behind the hero photo */}
         <div className="absolute inset-0">
-          <WavingFlag className="w-full h-full opacity-10" />
+          <WavingFlag className="w-full h-full opacity-5" />
         </div>
         <div className="absolute inset-0">
           <Image
